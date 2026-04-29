@@ -1,0 +1,115 @@
+---
+title: Format Japanese Vocabulary List
+description: Format Japanese vocabulary lists from text or images into categorized markdown with romaji pronunciation
+tags: [japanese, learning, vocabulary, formatting]
+---
+
+# Format Japanese Vocabulary List
+
+This skill formats Japanese vocabulary data into a clean, categorized markdown document with romaji pronunciation.
+
+## Usage
+
+```
+/format-japanese-vocab [lesson-number] [input-data]
+```
+
+Or simply provide vocabulary data as text/image and the skill will format it automatically.
+
+## Features
+
+- ✅ Extracts vocabulary from text or images
+- ✅ Adds romaji pronunciation for all words
+- ✅ Organizes words by semantic categories
+- ✅ Preserves exact word order from source
+- ✅ Bold formatting for Japanese terms
+- ✅ Clean spacing and structure
+- ✅ Supports [名]/[代]/[疑]/[叹]/[专] annotations
+
+## Input Format
+
+Accepts vocabulary in formats like:
+```
+デパート　[名]　百货商店
+レストラン　[名]　餐馆
+ここ　[代]　这里，这儿
+```
+
+## Output Format
+
+Creates categorized markdown:
+```markdown
+# 📘 第N課　生词表
+
+## 🏢 场所·设施（Places & Facilities）
+
+**デパート [名]** — 百货商店
+de·paa·to
+
+**レストラン [名]** — 餐馆
+re·su·to·ran
+```
+
+## Categories
+
+The skill automatically categorizes vocabulary into:
+- 🏢 场所·设施 (Places & Facilities)
+- 🏗️ 建筑物·位置 (Buildings & Locations)
+- 👔 物品 (Items)
+- 🍽️ 食物 (Food)
+- 🌍 国家·地图 (Countries & Maps)
+- 📍 方位 (Directions)
+- 📅 时间 (Time)
+- 🔁 指示代词 (Demonstrative Pronouns)
+- ❓ 疑问词 (Interrogatives)
+- 💬 感叹词 (Interjections)
+- 🌏 专有名词 (Proper Nouns)
+- 🔢 数字·量词 (Numbers & Counters)
+- 🔤 接头词·量词 (Prefixes & Counters)
+
+## Examples
+
+### Input
+```
+デパート　[名]　百货商店
+ぎんこう（銀行）　[名]　银行
+ここ　[代]　这里，这儿
+```
+
+### Output
+```markdown
+## 🏢 场所·设施（Places & Facilities）
+
+**デパート [名]** — 百货商店
+de·paa·to
+
+**ぎんこう（銀行） [名]** — 银行
+gin·kou
+
+## 🔁 指示代词（Demonstrative Pronouns）
+
+**ここ [代]** — 这里，这儿
+ko·ko
+```
+
+## Implementation
+
+When you receive vocabulary data:
+
+1. Parse the input (text or image)
+2. Extract: Japanese word, type annotation [名]/[代] etc., Chinese meaning
+3. Add romaji pronunciation using standard rules:
+   - Hiragana → direct romanization (e.g., ぎんこう → gin·kou)
+   - Katakana → romanization (e.g., デパート → de·paa·to)
+   - Use dots (·) to separate syllables for clarity
+4. Categorize by semantic meaning (places, time, pronouns, etc.)
+5. Format with bold Japanese, annotations, translations, and romaji
+6. Save to appropriate lesson file
+
+## Tips
+
+- Always preserve exact word order from source
+- Don't add words not in the original input
+- Keep Japanese terms, annotations, and translations exactly as provided
+- Use consistent romaji style (Hepburn with dots)
+- Place words in most appropriate category based on meaning
